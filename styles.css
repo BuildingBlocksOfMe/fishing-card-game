@@ -1,0 +1,317 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #87CEEB, #98FB98);
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #2E8B57;
+    margin-bottom: 30px;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.game-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.player-area {
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    background: #f9f9f9;
+}
+
+.player-area.active {
+    border-color: #FF6347;
+    background: #fff5f5;
+}
+
+.hand {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.hand-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.hand-row h4 {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+.card {
+    width: 80px;
+    height: 110px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: white;
+    transition: all 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.card.selected {
+    border-color: #FF6347;
+    background: #FFE4E1;
+}
+
+.current-fish {
+    text-align: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #e8f5e8, #f0f8f0);
+    border-radius: 15px;
+    border: 3px solid #2E8B57;
+    box-shadow: 0 4px 12px rgba(46, 139, 87, 0.2);
+    margin: 20px 0;
+}
+
+.fish-card {
+    width: 140px;
+    height: 180px;
+    border: 3px solid #2E8B57;
+    border-radius: 12px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ffffff, #f8f9fa);
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    transition: all 0.3s;
+    padding: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.fish-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.fish-card.selected {
+    border-color: #FF6347;
+    background: linear-gradient(135deg, #FFE4E1, #FFB6C1);
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(255, 99, 71, 0.3);
+}
+
+.fish-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2E8B57;
+    margin: 5px 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.fish-emoji {
+    font-size: 32px;
+    margin: 5px 0;
+}
+
+.fish-points {
+    font-size: 16px;
+    font-weight: bold;
+    color: #FF6347;
+    background: rgba(255, 99, 71, 0.1);
+    padding: 3px 8px;
+    border-radius: 12px;
+    margin: 3px 0;
+}
+
+.fish-requirements {
+    font-size: 12px;
+    color: #666;
+    margin: 2px 0;
+    line-height: 1.3;
+}
+
+.fish-chance {
+    font-size: 14px;
+    font-weight: bold;
+    color: #4169E1;
+    background: rgba(65, 105, 225, 0.1);
+    padding: 2px 6px;
+    border-radius: 8px;
+    margin: 3px 0;
+}
+
+.controls {
+    text-align: center;
+    margin: 20px 0;
+}
+
+button {
+    background: #2E8B57;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 0 10px;
+    transition: all 0.3s;
+}
+
+button:hover {
+    background: #3CB371;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.score {
+    font-size: 20px;
+    font-weight: bold;
+    color: #FF6347;
+}
+
+.message {
+    text-align: center;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* ゲーム終了画面のスタイル */
+.game-end-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.game-end-content {
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+    color: #155724;
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    border: 4px solid #28a745;
+    max-width: 600px;
+    width: 90%;
+    animation: slideIn 0.6s ease-out;
+}
+
+.game-end-title {
+    font-size: 36px;
+    margin: 0 0 20px 0;
+    color: #155724;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.game-end-winner {
+    font-size: 28px;
+    margin: 20px 0;
+    color: #0d4f1c;
+    font-weight: bold;
+}
+
+.game-end-score {
+    font-size: 20px;
+    margin: 15px 0;
+    color: #155724;
+}
+
+.restart-button {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    border: none;
+    padding: 18px 35px;
+    border-radius: 30px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 25px;
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+    transition: all 0.3s ease;
+}
+
+.restart-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(40, 167, 69, 0.5);
+    background: linear-gradient(135deg, #20c997, #17a2b8);
+}
+
+.restart-button:active {
+    transform: translateY(-1px);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { 
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
