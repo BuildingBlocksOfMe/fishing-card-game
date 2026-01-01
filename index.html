@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>魚釣りカードゲーム</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>🎣 魚釣りカードゲーム</h1>
+        
+        <div class="game-info">
+            <span>プレイヤー: <span id="current-player">1</span></span>
+            <span>ターン: <span id="turn-count">1</span></span>
+        </div>
+        
+        <div class="message" id="message"></div>
+        
+        <div class="game-main">
+            <!-- プレイヤー1 -->
+            <div class="player-area" id="player-1">
+                <h3>プレイヤー 1</h3>
+                <div class="score">スコア: <span id="score-1">0</span></div>
+                <div class="hand" id="hand-1"></div>
+            </div>
+            
+            <!-- 現在の魚 -->
+            <div class="current-fish" id="current-fish">
+                <div>魚を引いてください</div>
+            </div>
+            
+            <!-- プレイヤー2 -->
+            <div class="player-area" id="player-2">
+                <h3>プレイヤー 2</h3>
+                <div class="score">スコア: <span id="score-2">0</span></div>
+                <div class="hand" id="hand-2"></div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="draw-fish">魚を引く</button>
+            <button id="draw-card">装備を引く</button>
+            <button id="try-fishing">釣りを試す</button>
+            <button id="pass">パス</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
